@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESG Sustainability Intelligence Platform</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>ESG Sustainability Intelligence Platform</h1>
+    <small>Autonomous 12-Agent ESG Reporting &amp; Audit Lineage</small>
+  </div>
+  <span id="health" class="pill"></span>
+  <button type="button" class="plain" id="open-settings">Configure API keys</button>
+  <input id="token" type="password" placeholder="Access token (if set)">
+</header>
+<main>
+<aside>
+  <section>
+    <h2>1. Upload evidence</h2>
+    <form id="upload">
+      <input type="file" name="files" multiple required accept=".pdf,.xlsx,.xlsm,.docx,.csv,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.tif">
+      <select name="source_type">
+        <option value="">Type: auto-detect (evidence / guidance)</option>
+        <option value="primary">Company evidence — Primary (bills, meters, registers)</option>
+        <option value="secondary">Company evidence — Secondary (sustainability/BRSR reports)</option>
+        <option value="framework_guidance">Framework manual / guidance (excluded from metrics)</option>
+        <option value="reference_doc">Reference documentation (excluded from metrics)</option>
+      </select>
+      <button>Upload and extract</button>
+    </form>
+    <ul id="docs"></ul>
+  </section>
+  <section>
+    <h2>2. Run a workflow</h2>
+    <form id="start">
+      <textarea name="objective" required rows="3">Fill the questionnaire and assess BRSR and GRI disclosures</textarea>
+      <input name="company" placeholder="Company name (optional)">
+      <input name="year" placeholder="Year, e.g. FY2024-25 (optional)">
+      <label>Questionnaire (xlsx, csv, docx, pdf)<input type="file" name="questionnaire_file" accept=".xlsx,.xlsm,.csv,.docx,.txt,.pdf"></label>
+      <textarea name="urls" rows="2" placeholder="Web pages to read, one per line (optional)"></textarea>
+      <label class="inline"><input type="checkbox" name="search" value="true"> Search the web</label>
+      <details class="opts">
+        <summary>Compliance &amp; profile options</summary>
+        <div class="checks">
+          <label class="inline"><input type="checkbox" name="fw" value="BRSR" checked> BRSR</label>
+          <label class="inline"><input type="checkbox" name="fw" value="GRI" checked> GRI</label>
+          <label class="inline"><input type="checkbox" name="fw" value="IFRS S1"> IFRS S1</label>
+          <label class="inline"><input type="checkbox" name="fw" value="IFRS S2"> IFRS S2</label>
+          <label class="inline"><input type="checkbox" name="fw" value="ESRS"> ESRS</label>
+          <label class="inline"><input type="checkbox" name="fw" value="GHG Protocol"> GHG Protocol</label>
+        </div>
+        <label class="inline"><input type="checkbox" name="listed_in_india" value="true" checked> Listed in India (BRSR s.149 rule)</label>
+        <input name="material_topics" value="energy, emissions, water, waste, diversity, safety, governance" placeholder="Material topics (comma separated)">
+      </details>
+      <label>Recovery demo: fail this agent once<select name="inject_failure"><option value="">none</option></select></label>
+      <button>Start run</button>
+    </form>
+  </section>
+  <section><h2>Runs</h2><ul id="runs"></ul></section>
+</aside>
+<div id="content">
+  <nav id="tabs"></nav>
+  <div id="view"><p>Upload documents, then start a run.</p></div>
+</div>
+</main>
+<dialog id="review-modal">
+  <form method="dialog" id="review-form">
+    <h2 id="review-title">Reviewer decision</h2>
+    <div id="rev-edit-wrap" hidden>
+      <label>Updated answer value<input id="rev-value" placeholder="Enter corrected value"></label>
+      <label>Unit<input id="rev-unit" placeholder="e.g. MWh, m3, tCO2e"></label>
+    </div>
+    <label>Reviewer name<input id="rev-actor" required placeholder="Your name"></label>
+    <label>Reason / evidence note<textarea id="rev-note" rows="3" placeholder="Explain the decision or cite primary record"></textarea></label>
+    <div class="modal-actions">
+      <button type="button" class="plain" id="rev-cancel">Cancel</button>
+      <button type="submit">Submit decision</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="settings-modal">
+  <form method="dialog" id="settings-form">
+    <h2>Configure LLM &amp; Web Search Keys</h2>
+    <p><small>Stored locally in <code>.env</code> and applied immediately. The LLM is used only for planning and hard question mapping—never for numeric calculations.</small></p>
+    <label>Provider preset
+      <select id="cfg-preset">
+        <option value="custom">Keep / Custom OpenAI-compatible</option>
+        <option value="openai">OpenAI (gpt-4o-mini)</option>
+        <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+        <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+        <option value="openrouter">OpenRouter (openai/gpt-4o-mini)</option>
+        <option value="ollama">Ollama Local (llama3.2, no key needed)</option>
+      </select>
+    </label>
+    <label>LLM Base URL<input id="cfg-base" placeholder="https://api.openai.com/v1"></label>
+    <label>LLM Model<input id="cfg-model" placeholder="e.g. gpt-4o-mini or gemini-2.5-flash"></label>
+    <label>LLM API Key<input id="cfg-llm-key" type="password" placeholder="Leave blank to keep existing"></label>
+    <label>Tavily Search API Key (optional)<input id="cfg-tavily" type="password" placeholder="Leave blank to keep existing"></label>
+    <label>Brave Search API Key (optional)<input id="cfg-brave" type="password" placeholder="Leave blank to keep existing"></label>
+    <div class="modal-actions">
+      <button type="button" class="plain" id="cfg-cancel">Cancel</button>
+      <button type="submit">Save &amp; activate</button>
+    </div>
+  </form>
+</dialog>
+<div id="message" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

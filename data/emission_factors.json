@@ -1,0 +1,16 @@
+{
+  "version": "2026.12-v1",
+  "note": "Values were checked against secondary pages on 2026-12-05 unless stated otherwise. Confirm against the official publication before using for a real filing.",
+  "factors": [
+    {"id": "grid_in_FY2022-23", "activity": "grid_electricity", "year": "FY2022-23", "kgco2e_per_unit": 716.0, "unit": "MWh", "source": "CEA CO2 Baseline Database for the Indian Power Sector v19 (weighted average)", "verified": "NOT re-checked"},
+    {"id": "grid_in_FY2023-24", "activity": "grid_electricity", "year": "FY2023-24", "kgco2e_per_unit": 727.0, "unit": "MWh", "source": "CEA CO2 Baseline Database v20 (weighted average)", "verified": "NOT re-checked"},
+    {"id": "grid_in_FY2024-25", "activity": "grid_electricity", "year": "FY2024-25", "kgco2e_per_unit": 710.0, "unit": "MWh", "source": "CEA CO2 Baseline Database v21 (December 2025)", "verified": "secondary page: zerocarbon.org.in/india-grid-emission-factor"},
+    {"id": "grid_in_FY2025-26", "activity": "grid_electricity", "year": "FY2025-26", "kgco2e_per_unit": 675.0, "unit": "MWh", "source": "CEA CO2 Baseline Database v22 (August 2026)", "verified": "secondary page: zerocarbon.org.in/india-grid-emission-factor"},
+    {"id": "diesel_desnz_2026", "activity": "diesel_consumption", "year": "*", "kgco2e_per_unit": 2.66155, "unit": "litre", "source": "UK DESNZ GHG Conversion Factors 2026, diesel (100% mineral)", "verified": "secondary page: lcalens.com"},
+    {"id": "petrol_desnz_2026", "activity": "petrol_consumption", "year": "*", "kgco2e_per_unit": 2.075, "unit": "litre", "source": "UK DESNZ 2026, petrol (average biofuel blend)", "verified": "secondary page: lcalens.com"},
+    {"id": "gas_desnz_2026", "activity": "natural_gas_consumption", "year": "*", "kgco2e_per_unit": 2.02633, "unit": "m3", "source": "UK DESNZ 2026, natural gas", "verified": "secondary page: lcalens.com"},
+    {"id": "lpg_desnz_2026", "activity": "lpg_consumption", "year": "*", "kgco2e_per_unit": 1.55713, "unit": "litre", "source": "UK DESNZ 2026, LPG", "verified": "secondary page: lcalens.com"},
+    {"id": "water_supply_desnz_2026", "activity": "water_withdrawal", "year": "*", "kgco2e_per_unit": 0.1913, "unit": "m3", "source": "UK DESNZ 2026, water supply (Scope 3 category 1)", "verified": "secondary page: theplanetbrief.com"},
+    {"id": "water_treatment_desnz_2026", "activity": "wastewater_discharge", "year": "*", "kgco2e_per_unit": 0.17088, "unit": "m3", "source": "UK DESNZ 2026, water treatment (Scope 3 category 5)", "verified": "secondary page: theplanetbrief.com"}
+  ]
+}

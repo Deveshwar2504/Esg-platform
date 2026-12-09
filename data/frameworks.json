@@ -1,0 +1,32 @@
+{
+  "note": "Indicative mapping for demonstration. Check codes and legal rules against the current framework text.",
+  "profile": {"listed_in_india": true, "material_topics": ["energy", "emissions", "water", "waste", "diversity", "safety", "governance"]},
+  "requirements": [
+    {"framework": "BRSR", "code": "P6-E1", "title": "Energy consumption", "metric": "electricity_consumption", "topic": "energy"},
+    {"framework": "BRSR", "code": "P6-E3", "title": "Water withdrawal", "metric": "water_withdrawal", "topic": "water"},
+    {"framework": "BRSR", "code": "P6-E7", "title": "Scope 1 emissions", "metric": "scope1_emissions", "topic": "emissions"},
+    {"framework": "BRSR", "code": "P6-E9", "title": "Waste generated", "metric": "total_waste", "topic": "waste"},
+    {"framework": "BRSR", "code": "P5/A", "title": "Women directors on the board", "metric": "women_on_board", "topic": "diversity",
+     "applies_if": "listed_in_india", "rule": {"op": ">=", "value": 1, "basis": "Companies Act 2013 s.149(1): listed companies need at least one woman director"}},
+    {"framework": "BRSR", "code": "P3-E11", "title": "Work-related fatalities", "metric": "fatalities", "topic": "safety",
+     "rule": {"op": "<=", "value": 0, "basis": "Internal zero-fatality policy (edit to your own rule)"}},
+    {"framework": "GRI", "code": "302-1", "title": "Energy consumption within the organisation", "metric": "electricity_consumption", "topic": "energy"},
+    {"framework": "GRI", "code": "303-3", "title": "Water withdrawal", "metric": "water_withdrawal", "topic": "water"},
+    {"framework": "GRI", "code": "305-1", "title": "Direct (Scope 1) GHG emissions", "metric": "scope1_emissions", "topic": "emissions"},
+    {"framework": "GRI", "code": "305-2", "title": "Energy indirect (Scope 2) GHG emissions", "metric": "scope2_location_emissions", "topic": "emissions"},
+    {"framework": "GRI", "code": "305-3", "title": "Other indirect (Scope 3) GHG emissions", "metric": "scope3_emissions", "topic": "emissions"},
+    {"framework": "GRI", "code": "306-3", "title": "Waste generated", "metric": "total_waste", "topic": "waste"},
+    {"framework": "GRI", "code": "405-1", "title": "Diversity of employees", "metric": "women_employees", "topic": "diversity"},
+    {"framework": "GRI", "code": "403-9", "title": "Work-related injuries", "metric": "ltifr", "topic": "safety"},
+    {"framework": "GRI", "code": "205-3", "title": "Confirmed incidents of corruption", "metric": "corruption_incidents", "topic": "governance"},
+    {"framework": "IFRS S1", "code": "S1-27", "title": "Board governance & oversight composition", "metric": "board_size", "topic": "governance"},
+    {"framework": "IFRS S1", "code": "S1-46", "title": "Workforce diversity metrics", "metric": "women_employees", "topic": "diversity"},
+    {"framework": "IFRS S2", "code": "29(a)", "title": "Absolute gross Scope 1 emissions", "metric": "scope1_emissions", "topic": "emissions"},
+    {"framework": "IFRS S2", "code": "29(a)(ii)", "title": "Location-based Scope 2 emissions", "metric": "scope2_location_emissions", "topic": "emissions"},
+    {"framework": "ESRS", "code": "E1-6", "title": "Gross Scope 1, 2, 3 emissions", "metric": "scope3_emissions", "topic": "emissions"},
+    {"framework": "GHG Protocol", "code": "Corp-S1", "title": "Direct (Scope 1) GHG inventory", "metric": "scope1_emissions", "topic": "emissions"},
+    {"framework": "GHG Protocol", "code": "Corp-S2L", "title": "Purchased electricity Scope 2 (location-based)", "metric": "scope2_location_emissions", "topic": "emissions"},
+    {"framework": "GHG Protocol", "code": "Corp-S2M", "title": "Purchased electricity Scope 2 (market-based)", "metric": "scope2_market_emissions", "topic": "emissions"},
+    {"framework": "GHG Protocol", "code": "Corp-S3", "title": "Scope 3 value-chain emissions", "metric": "scope3_emissions", "topic": "emissions"}
+  ]
+}
