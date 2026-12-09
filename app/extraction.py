@@ -243,6 +243,8 @@ def column_facts(block, state):
         years = [parse_year(t) for t in re.findall(r"FY\s*20\d\d\s*[-–/]\s*\d\d(?:\d\d)?", text)]
         if len(years) >= 2 and len(re.sub(r"[A-Za-z0-9\s\-–/*]", "", text)) < 3:
             state["years"], state["section"] = [y for y in years if y], ""
+            if re.search(r"waste generated|representation of women|metric tonnes|kilolitres|joules", text, re.I):
+                section_heading = text
             continue
         low = text.lower()
         if re.match(r"leadership indicators\b", low):

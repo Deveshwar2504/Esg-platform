@@ -127,7 +127,7 @@ For Render, push to a public GitHub repository and create a Blueprint from [rend
 - **Validation Pass Rate** = `(Answered questions passing Verification re-check against source chunks & calculations) / Checked answered questions`
 
 ### Measured Results (Rules-Only Mode, No LLM)
-- **Automated Test Suite (`pytest`)**: **19/19 passed** (`14.73s`).
+- **Automated Test Suite (`pytest`)**: **19/19 passed** (`16.51s`).
 - **1. Synthetic Ground-Truth (`eval/evaluate.py`, fictional company across 4 formats, 24 questions)**:
   - Extraction accuracy: **22/22 (100.0%)**
   - Auto-fill accuracy: **24/24 (100.0%)**
@@ -135,10 +135,10 @@ For Render, push to a public GitHub repository and create a Blueprint from [rend
   - Validation pass rate: **18/18 (100.0%)**
   - *Note: Optimistic because the synthetic dataset and extractor were created together.*
 - **2. Real-World Public BRSR Filing (`eval/evaluate_real.py`, BSE Limited BRSR FY2023-24, `BSE_20062024151526_BRSR2324.pdf`, 19 manually labelled metrics across pages 4, 29–32)**:
-  - Extraction accuracy: **17/19 (89.5%)** — extracts FY2023-24 & FY2022-23 renewable/non-renewable/total electricity, water withdrawal, wastewater discharged, Scope 1, Scope 2, total/women employees, and board size/women directors; misses wrapped waste total (page 32).
-  - Auto-fill accuracy (strict raw match): **9/13 (69.2%)** — `R6`/`R9` (Scope 2) escalated to `needs_review` because calculated activity × CEA factor differed from BSE's reported Scope 2; `R13` computed partial Scope 3 (`9.406 tCO2e`) from water/wastewater; `R10` missed waste total.
-  - Evidence coverage: **10/10 (100.0%)**
-  - Validation pass rate: **10/10 (100.0%)**
+  - Extraction accuracy: **19/19 (100.0%)** — extracts FY2023-24 & FY2022-23 renewable/non-renewable/total electricity, water withdrawal, wastewater discharged, Scope 1, Scope 2, total waste (page 32), total/women employees, and board size/women directors.
+  - Auto-fill accuracy (strict raw match): **10/13 (76.9%)** — `R6`/`R9` (Scope 2) match the reported numbers (`13207.8`, `10877.3`) and are flagged `needs_review` because calculated `electricity × CEA factor` differs from BSE's reported Scope 2; `R13` computes partial Scope 3 (`9.406 tCO2e`) from water/wastewater.
+  - Evidence coverage: **11/11 (100.0%)**
+  - Validation pass rate: **11/11 (100.0%)**
   - *REC Limited BRSR FY2024-25* (`eval/real_check.py <pdf>`): **19/19** hand-read values (parser tuned on that filing).
 - **3. Untuned Hold-Out (`eval/holdout.py`)**: Extraction **9/9 (100%)**, Question mapping **12/12 (100%)**.
 - **4. Stress Test (`eval/stress.py`)**: **1,000 questions** over **60 documents** completed in **11.9 s** run time (**1.8 s** ingest).
@@ -152,7 +152,7 @@ For Render, push to a public GitHub repository and create a Blueprint from [rend
 
 ## 10. Limitations & Future Improvements
 - **Catalogue & Retrieval Scope**: Covers 25 canonical ESG metrics; semantic retrieval uses TF-IDF + SVD rather than neural embeddings, and `"semantic"` similarity in `eval/holdout.py` only tests 12 questions.
-- **Unseen Real-World PDF Layouts**: Multi-level wrapped BRSR headers (e.g., page 32 waste total `(A+B+...+H)`) can still be missed without layout-specific tuning.
+- **Unseen Real-World PDF Layouts**: Multi-level wrapped BRSR headers or multi-column ESG databook layouts outside standard BRSR tables can still be missed without layout-specific tuning.
 - **External APIs**: Without `LLM_API_KEY` or `TAVILY_API_KEY`/`BRAVE_API_KEY`, planning/mapping fall back to deterministic rules and web search is skipped; live cloud LLM mode has not been benchmarked here.
 - **Emission Factors & Compliance**: Scope 3 covers water supply & wastewater only; fuel factors use UK DESNZ 2026 rather than India-specific fuel factors; framework codes in `data/frameworks.json` are indicative.
 - **Future Work**: Neural embeddings (when GPU/memory permits), expanded Scope 3 categories (commuting, travel, purchased goods), and multi-tenant workspace authentication.
