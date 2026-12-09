@@ -109,7 +109,7 @@ The app reads exported environment variables and loads `.env` if present (keys c
 docker build -t esg .
 docker run -p 8000:8000 -e APP_TOKEN=choose-one esg
 ```
-For Render, push to a public GitHub repository and create a Blueprint from [render.yaml](render.yaml). Copy the generated `APP_TOKEN` into the dashboard token field. *(Free instances sleep and use ephemeral storage unless a persistent disk is attached.)*
+For Render, push to a public GitHub repository and create a Blueprint from [render.yaml](render.yaml). By default `APP_TOKEN` is left unset so reviewers can access the live URL without a token (optionally add `APP_TOKEN` in Render's Environment tab to lock write actions). *(Free instances sleep and use ephemeral storage unless a persistent disk is attached.)*
 
 ## 8. Testing & Evaluation Results
 ```powershell

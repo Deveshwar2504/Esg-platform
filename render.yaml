@@ -4,6 +4,3 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /api/health
-    envVars:
-      - key: APP_TOKEN
-        generateValue: true
